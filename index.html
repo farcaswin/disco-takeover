@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[ PARTY TITLE ] — 1970s Space-Disco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="page-container">
+
+    <!-- =====================================================================
+         1. TOP GIF STAGE FRAMED BY divider.gif ABOVE AND BELOW
+         ===================================================================== -->
+    <section class="top-stage" aria-label="Disco header graphics">
+      <img
+        src="assets/gifs/divider.gif"
+        alt=""
+        width="540"
+        height="6"
+        class="gif-divider pixel-art"
+      >
+
+      <div class="hero-graphics">
+        <img
+          src="assets/gifs/landing_page_left_top_corner.gif"
+          alt="Spinning chrome star"
+          width="74"
+          height="74"
+          class="corner-gif pixel-art"
+        >
+        <img
+          src="assets/gifs/landing_page_disco_ball_big_middle.gif"
+          alt="Spinning disco ball"
+          width="140"
+          height="160"
+          class="center-disco-gif pixel-art"
+        >
+        <img
+          src="assets/gifs/landing_page_right_top_corner.gif"
+          alt="Spinning outline chrome star"
+          width="78"
+          height="73"
+          class="corner-gif pixel-art"
+        >
+      </div>
+
+      <img
+        src="assets/gifs/divider.gif"
+        alt=""
+        width="540"
+        height="6"
+        class="gif-divider pixel-art"
+      >
+    </section>
+
+    <!-- =====================================================================
+         2. ANIMATED TITLE PLACEHOLDER (GIF / IMAGE)
+         ===================================================================== -->
+    <!-- INSERT ANIMATED TITLE GIF OR IMAGE HERE (Recommended: 720 x 120 px) -->
+    <div class="title-slot">
+      <div class="slot-guide">
+        <strong>[ ANIMATED TITLE GIF / IMAGE PLACEHOLDER ]</strong>
+        <span>Save to assets/banners/ and replace this slot with &lt;img class="title-img"&gt;</span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         3. MOVING TEXT ONLY (NO BOX OR BORDERS)
+         ===================================================================== -->
+    <!-- INSERT MARQUEE ANNOUNCEMENT TEXT HERE -->
+    <div class="marquee-bar" aria-label="Party announcement">
+      <span class="marquee-track">
+        *** [ INSERT MOVING ANNOUNCEMENT TEXT HERE — DATE / DOORS / DRESS CODE ] ***
+      </span>
+    </div>
+
+    <!-- =====================================================================
+         4. CUSTOM RETRO TEXT CONTAINER (PARTY DESCRIPTION IMAGE)
+         ===================================================================== -->
+    <!-- INSERT CUSTOM RETRO TEXT CONTAINER IMAGE (PARTY DESCRIPTION) HERE -->
+    <section class="party-container-slot" aria-label="Party description">
+      <div class="slot-guide">
+        <strong>[ CUSTOM RETRO TEXT CONTAINER IMAGE — PARTY DESCRIPTION ]</strong>
+        <span>Save your custom retro image to assets/banners/ and replace this slot with &lt;img class="retro-text-container-img"&gt;</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. "OUTFITS INSPIRATION" POSTER-STYLE TITLE + BORDERLESS PHOTO ALBUM
+         ===================================================================== -->
+    <!-- INSERT "OUTFITS INSPIRATION" TITLE IMAGE HERE (POSTER STYLE) -->
+    <div class="outfits-title-slot">
+      <div class="slot-guide">
+        <strong>[ "OUTFITS INSPIRATION" TITLE PLACEHOLDER — POSTER STYLE ]</strong>
+        <span>Save your poster-style title image to assets/banners/ and replace this slot</span>
+      </div>
+    </div>
+
+    <!-- Borderless Standardized Rectangular Photo Album -->
+    <section class="photo-album" aria-label="Outfits inspiration photo album">
+
+      <button type="button" class="album-item" aria-label="View outfit 1 fullscreen">
+        <img src="outfits/outfit1.jpg" alt="Outfit inspiration 1" class="album-photo" loading="lazy">
+      </button>
+
+      <button type="button" class="album-item" aria-label="View outfit 2 fullscreen">
+        <img src="outfits/outfit2.jpg" alt="Outfit inspiration 2" class="album-photo" loading="lazy">
+      </button>
+
+      <button type="button" class="album-item" aria-label="View outfit 3 fullscreen">
+        <img src="outfits/outfit3.jpg" alt="Outfit inspiration 3" class="album-photo" loading="lazy">
+      </button>
+
+      <button type="button" class="album-item" aria-label="View outfit 4 fullscreen">
+        <img src="outfits/outfit4.jpg" alt="Outfit inspiration 4" class="album-photo" loading="lazy">
+      </button>
+
+      <button type="button" class="album-item" aria-label="View outfit 5 fullscreen">
+        <img src="outfits/outfit5.jpg" alt="Outfit inspiration 5" class="album-photo" loading="lazy">
+      </button>
+
+      <button type="button" class="album-item" aria-label="View outfit 6 fullscreen">
+        <img src="outfits/outfit6.jpg" alt="Outfit inspiration 6" class="album-photo" loading="lazy">
+      </button>
+
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       FULLSCREEN PHOTO ALBUM LIGHTBOX (FADED BACKDROP + CIRCULAR SWIPE)
+       ======================================================================= -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Outfit photo viewer" hidden>
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Close photo">
+      <img src="assets/gifs/photo_album_close_button.gif" alt="Close" width="28" height="28" class="pixel-art">
+    </button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">
+      <img src="assets/gifs/photo_album_swipe_arrow.gif" alt="Previous" width="66" height="72" class="pixel-art">
+    </button>
+
+    <div class="lightbox-stage">
+      <div id="lightbox-content"></div>
+      <div id="lightbox-counter" class="lightbox-counter"></div>
+    </div>
+
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo">
+      <img src="assets/gifs/photo_album_swipe_arrow.gif" alt="Next" width="66" height="72" class="pixel-art">
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const items = Array.from(document.querySelectorAll(".album-item"));
+      const lightbox = document.getElementById("lightbox");
+      const contentEl = document.getElementById("lightbox-content");
+      const counterEl = document.getElementById("lightbox-counter");
+      const closeBtn = lightbox.querySelector(".lightbox-close");
+      const prevBtn = lightbox.querySelector(".lightbox-prev");
+      const nextBtn = lightbox.querySelector(".lightbox-next");
+
+      let currentIndex = 0;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      function renderSlide(index) {
+        currentIndex = (index + items.length) % items.length;
+        const item = items[currentIndex];
+        const img = item.querySelector("img");
+        contentEl.innerHTML = "";
+
+        if (img) {
+          const fullImg = document.createElement("img");
+          fullImg.src = img.src;
+          fullImg.alt = img.alt || "";
+          fullImg.className = "lightbox-img";
+          contentEl.appendChild(fullImg);
+        } else {
+          const placeholder = item.querySelector(".album-placeholder");
+          const label = placeholder ? placeholder.dataset.label : "Outfit";
+          const box = document.createElement("div");
+          box.className = "lightbox-placeholder";
+          box.innerHTML =
+            "<strong>[ " + label.toUpperCase() + " ]</strong>" +
+            "<span>Drop an &lt;img class=\"album-photo\"&gt; inside this album slot to display your photo here.</span>";
+          contentEl.appendChild(box);
+        }
+
+        counterEl.textContent = (currentIndex + 1) + " / " + items.length;
+      }
+
+      function openLightbox(index) {
+        renderSlide(index);
+        lightbox.hidden = false;
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      function showPrev() {
+        renderSlide(currentIndex - 1);
+      }
+
+      function showNext() {
+        renderSlide(currentIndex + 1);
+      }
+
+      items.forEach(function (item, idx) {
+        item.addEventListener("click", function () {
+          openLightbox(idx);
+        });
+      });
+
+      closeBtn.addEventListener("click", closeLightbox);
+      prevBtn.addEventListener("click", showPrev);
+      nextBtn.addEventListener("click", showNext);
+
+      // Click faded backdrop to close
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (event) {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft") showPrev();
+        if (event.key === "ArrowRight") showNext();
+      });
+
+      // Touch swipe navigation (circular)
+      lightbox.addEventListener("touchstart", function (event) {
+        if (!event.changedTouches.length) return;
+        touchStartX = event.changedTouches[0].clientX;
+        touchStartY = event.changedTouches[0].clientY;
+      }, { passive: true });
+
+      lightbox.addEventListener("touchend", function (event) {
+        if (!event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) {
+            showNext();
+          } else {
+            showPrev();
+          }
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

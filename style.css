@@ -1,0 +1,464 @@
+/* ==========================================================================
+   SPACE-DISCO PURE RETRO LANDING PAGE
+   No widget boxes • Everything floats directly over the starry sky
+   ========================================================================== */
+
+:root {
+  --bg-space: #05050a;
+  --accent-yellow: #f5e027;
+  --accent-red: #e6261f;
+  --accent-lime: #b5e61d;
+  --text-main: #f4f4f8;
+  --text-muted: #b8b8cc;
+  --font-retro: "Courier New", Courier, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 18px 12px 56px;
+  min-height: 100vh;
+  background-color: var(--bg-space);
+  background-image: url("assets/bg/stars.gif");
+  background-repeat: repeat;
+  background-attachment: scroll;
+  color: var(--text-main);
+  font-family: var(--font-retro);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Invisible centering wrapper — zero background, zero borders */
+.page-container {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. TOP DIVIDER + 3 STAR/DISCO GIFS + BOTTOM DIVIDER
+   ========================================================================== */
+
+.top-stage {
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.gif-divider {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.hero-graphics {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.corner-gif {
+  width: 74px;
+  max-width: 78px;
+  flex-shrink: 0;
+}
+
+.center-disco-gif {
+  width: 140px;
+  max-width: 140px;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   2. PLACEHOLDER SLOTS (Transparent — No Widget Boxes)
+   ========================================================================== */
+
+.slot-guide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: 1px dashed rgba(245, 224, 39, 0.5);
+  color: var(--text-muted);
+  font-family: var(--font-retro);
+  font-size: 0.85rem;
+  padding: 16px 12px;
+}
+
+.slot-guide strong {
+  color: var(--accent-yellow);
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+/* Animated title slot after space below top stage */
+.title-slot {
+  max-width: 720px;
+  margin: 38px auto 14px;
+}
+
+.title-slot .slot-guide {
+  min-height: 96px;
+}
+
+/* Party description custom retro image container slot */
+.party-container-slot {
+  max-width: 720px;
+  margin: 20px auto 44px;
+}
+
+.party-container-slot .slot-guide {
+  min-height: 220px;
+  border-color: rgba(230, 38, 31, 0.55);
+}
+
+/* "Outfits inspiration" poster-style title placeholder */
+.outfits-title-slot {
+  max-width: 620px;
+  margin: 32px auto 20px;
+}
+
+.outfits-title-slot .slot-guide {
+  min-height: 76px;
+  border-color: rgba(181, 230, 29, 0.55);
+}
+
+/* Helper classes for when you drop in your custom images */
+.title-img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.retro-text-container-img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ==========================================================================
+   3. MOVING TEXT ONLY (No Box, No Borders)
+   ========================================================================== */
+
+.marquee-bar {
+  overflow: hidden;
+  white-space: nowrap;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  margin: 10px auto 24px;
+}
+
+.marquee-track {
+  display: inline-block;
+  padding-left: 100%;
+  font-family: var(--font-retro);
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  color: var(--accent-lime);
+  text-shadow: 0 0 6px #000000;
+  animation: retro-marquee 18s linear infinite;
+}
+
+.marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes retro-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ==========================================================================
+   4. BORDERLESS RECTANGULAR PHOTO ALBUM
+   ========================================================================== */
+
+.photo-album {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 auto;
+}
+
+.album-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.album-item:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+.album-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+  transition: transform 0.2s ease;
+}
+
+.album-item:hover .album-photo {
+  transform: scale(1.03);
+}
+
+/* Borderless standardized rectangle placeholders before real photos are added */
+.album-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 8px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-family: var(--font-retro);
+  font-size: 0.78rem;
+  transition: background-color 0.15s ease;
+}
+
+.album-item:hover .album-placeholder {
+  background-color: rgba(245, 224, 39, 0.12);
+}
+
+.album-placeholder strong {
+  color: var(--accent-yellow);
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   5. FULLSCREEN LIGHTBOX WITH TRANSPARENT FADED BACKDROP & CIRCULAR SWIPE
+   ========================================================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(5, 5, 10, 0.8);
+  backdrop-filter: blur(2px);
+  padding: 16px;
+  touch-action: pan-y;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 92vw;
+  max-height: 86vh;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 92vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: none;
+  user-select: none;
+}
+
+.lightbox-placeholder {
+  width: min(78vw, 380px);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background-color: rgba(18, 18, 32, 0.88);
+  color: var(--text-main);
+  font-family: var(--font-retro);
+  font-size: 0.95rem;
+}
+
+.lightbox-placeholder strong {
+  color: var(--accent-yellow);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.lightbox-btn {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  z-index: 10000;
+  transition: transform 0.15s ease;
+}
+
+.lightbox-btn:hover {
+  transform: scale(1.1);
+}
+
+.lightbox-btn:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+.lightbox-close {
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+}
+
+.lightbox-close img {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: auto;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev img,
+.lightbox-next img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mirror left-pointing arrow GIF for the right/next button */
+.lightbox-next img {
+  transform: scaleX(-1);
+}
+
+.lightbox-prev {
+  left: 10px;
+}
+
+.lightbox-next {
+  right: 10px;
+}
+
+.lightbox-counter {
+  margin-top: 10px;
+  font-family: var(--font-retro);
+  font-size: 0.85rem;
+  color: var(--accent-lime);
+  text-shadow: 0 0 6px #000000;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS (390px MOBILE)
+   ========================================================================== */
+
+@media (max-width: 680px) {
+  .photo-album {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 12px 8px 40px;
+  }
+
+  .corner-gif {
+    width: 50px;
+    max-width: 50px;
+  }
+
+  .center-disco-gif {
+    width: 96px;
+    max-width: 96px;
+  }
+
+  .title-slot {
+    margin: 28px auto 12px;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    width: 42px;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+    display: block;
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: normal;
+    text-align: center;
+  }
+}
