@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DISCO PARTY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -77,14 +80,169 @@
     </div>
 
     <!-- =====================================================================
-         4. CUSTOM RETRO TEXT CONTAINER (PARTY DESCRIPTION IMAGE)
+         4. RETRO CD PLACEHOLDER, INVITATION TEXT, DJ LINEUP & RSVP BUTTON
          ===================================================================== -->
-    <!-- INSERT CUSTOM RETRO TEXT CONTAINER IMAGE (PARTY DESCRIPTION) HERE -->
-    <section class="party-container-slot" aria-label="Party description">
-      <div class="slot-guide">
-        <strong>[ CUSTOM RETRO TEXT CONTAINER IMAGE — PARTY DESCRIPTION ]</strong>
-        <span>Save your custom retro image to assets/banners/ and replace this slot with &lt;img class="retro-text-container-img"&gt;</span>
+    <section class="party-invite" aria-label="Invitație petrecere">
+
+      <!-- INSERT RETRO CD IMAGE HERE (time of party, date, address, disco DJ set) -->
+      <div class="cd-slot">
+        <div class="slot-guide">
+          <strong>[ RETRO CD IMAGE PLACEHOLDER ]</strong>
+          <span>Time of party &bull; Date &bull; Address &bull; Disco DJ Set</span>
+        </div>
       </div>
+
+      <p class="invite-text">
+        Suntem încântați să vă oferim o umilă invitație pentru eveniment special în care vom da startul perioadei feerice a Crăciunului. Cu această ocazie, vă așteptăm cu drag să ne simțim bine și să dansăm în reședința Timișului 34. Tematica petrecerii va fi inspirată de perioada care a avut debuturile în anii '70 și a continuat către consacrarea erei disco. Cine ne cântă?
+      </p>
+
+      <!-- DJ Lineup -->
+      <div class="dj-lineup" aria-label="DJ Lineup">
+
+        <div class="dj-row">
+          <div class="dj-gif-wrap">
+            <img
+              src="assets/gifs/andrei3.gif"
+              alt="DJ Farcas warmup animation"
+              width="100"
+              height="140"
+              class="dj-gif pixel-art"
+            >
+          </div>
+          <div class="dj-info">
+            <span class="dj-name">OPEN DECKS</span>
+            <span class="dj-desc">&mdash; warmup grooves</span>
+          </div>
+        </div>
+
+        <div class="dj-row">
+          <div class="dj-gif-wrap">
+            <img
+              src="assets/gifs/andrei2.gif"
+              alt="DJ Farcas disco animation"
+              width="170"
+              height="214"
+              class="dj-gif pixel-art"
+            >
+          </div>
+          <div class="dj-info">
+            <span class="dj-name">DJ FARCAS</span>
+            <span class="dj-desc">&mdash; perfect disco</span>
+          </div>
+        </div>
+
+        <div class="dj-row">
+          <div class="dj-gif-wrap">
+            <img
+              src="assets/gifs/mircea3.gif"
+              alt="DJ Mircea animation"
+              width="100"
+              height="380"
+              class="dj-gif pixel-art"
+            >
+          </div>
+          <div class="dj-info">
+            <span class="dj-name">DJ MIRCEA</span>
+            <span class="dj-desc">&mdash; his own thing idk</span>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="invite-text">
+        Pentru că dorim să decorăm locul faptei, și să avem tot ce ne trebuie pentru a ne simți bine împreună, această petrecere necesită o colectă umilă. În primă fază, vom avea nevoie de confirmări de prezență pentru a calcula valoarea colectei în oarecare măsură, deci vă rugăm să completați condica cu prezența dumneavoastră. De asemenea, dacă dorești să te acompanieze și altcineva, adaugă-l la +1. Rugăm confirmarea până la data de xx.xx pentru a putea să ne organizăm logistica.
+      </p>
+
+      <div class="rsvp-wrap">
+        <button
+          type="button"
+          id="rsvp-trigger"
+          class="rsvp-btn"
+          aria-expanded="false"
+          aria-controls="rsvp-notebook"
+        >
+          CONFIRMĂ INVITAȚIA
+        </button>
+      </div>
+
+      <!-- Two-page vintage pixel-art notebook RSVP form -->
+      <div id="rsvp-notebook" class="notebook-wrap" hidden>
+        <form id="rsvp-form" class="notebook" novalidate>
+
+          <!-- Page 1 (Left): Guest 1 form + Save button in bottom-right -->
+          <div class="nb-page nb-page--left">
+            <div class="nb-page-title">PARTIDUL MUNCITORESC</div>
+
+            <div class="nb-field">
+              <label for="guest-name" class="nb-label">Nume</label>
+              <input
+                type="text"
+                id="guest-name"
+                name="guestName"
+                class="nb-input"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <!-- FUTURE FIELD / DIALS / DROPBOX SLOT (GUEST 1) -->
+            <div class="nb-field nb-field--reserved" aria-hidden="true"></div>
+
+            <div class="nb-page-footer">
+              <span id="rsvp-status" class="nb-status" role="status" aria-live="polite"></span>
+              <button type="submit" class="nb-save-btn">SAVE</button>
+            </div>
+          </div>
+
+          <!-- Center Pixel Binding Spine -->
+          <div class="nb-spine" aria-hidden="true">
+            <span class="nb-ring"></span>
+            <span class="nb-ring"></span>
+            <span class="nb-ring"></span>
+            <span class="nb-ring"></span>
+            <span class="nb-ring"></span>
+            <span class="nb-ring"></span>
+          </div>
+
+          <!-- Page 2 (Right): Vintage Cover with +1 button -> transforms into Page 2 form -->
+          <div id="nb-page-two" class="nb-page nb-page--right is-cover">
+            <div id="nb-cover-face" class="nb-cover-face">
+              <span class="nb-cover-tag">CARNET PARTID</span>
+              <button type="button" id="plus-one-btn" class="nb-plus-one-btn">+1</button>
+              <span class="nb-cover-hint">Adauga tovaras</span>
+            </div>
+
+            <div id="nb-plus-form" class="nb-plus-form" hidden>
+              <div class="nb-plus-header">
+                <span class="nb-page-title"></span>
+                <button
+                  type="button"
+                  id="remove-plus-one-btn"
+                  class="nb-remove-btn"
+                  aria-label="Anulează +1"
+                  title="Anulează +1"
+                >&times;</button>
+              </div>
+
+              <div class="nb-field">
+                <label for="plus-one-name" class="nb-label">Nume</label>
+                <input
+                  type="text"
+                  id="plus-one-name"
+                  name="plusOneName"
+                  class="nb-input"
+                  autocomplete="off"
+                >
+              </div>
+
+              <!-- FUTURE FIELD / DIALS / DROPBOX SLOT (+1) -->
+              <div class="nb-field nb-field--reserved" aria-hidden="true"></div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
     </section>
 
     <!-- =====================================================================
@@ -98,7 +256,7 @@
       </div>
     </div>
 
-    <!-- Borderless Standardized Rectangular Photo Album -->
+    <!-- Borderless Standardized Rectangular Photo Album (first 4 shown; all 31 swipeable fullscreen) -->
     <section class="photo-album" aria-label="Outfits inspiration photo album">
 
       <button type="button" class="album-item" aria-label="View outfit 1 fullscreen">
@@ -113,16 +271,12 @@
         <img src="outfits/outfit3.jpg" alt="Outfit inspiration 3" class="album-photo" loading="lazy">
       </button>
 
-      <button type="button" class="album-item" aria-label="View outfit 4 fullscreen">
+      <button type="button" class="album-item album-item--more" aria-label="View outfit 4 and 27 more fullscreen">
         <img src="outfits/outfit4.jpg" alt="Outfit inspiration 4" class="album-photo" loading="lazy">
-      </button>
-
-      <button type="button" class="album-item" aria-label="View outfit 5 fullscreen">
-        <img src="outfits/outfit5.jpg" alt="Outfit inspiration 5" class="album-photo" loading="lazy">
-      </button>
-
-      <button type="button" class="album-item" aria-label="View outfit 6 fullscreen">
-        <img src="outfits/outfit6.jpg" alt="Outfit inspiration 6" class="album-photo" loading="lazy">
+        <span class="album-more-overlay" aria-hidden="true">
+          <span id="album-more-count" class="album-more-count">+27</span>
+          <span class="album-more-label">&bull; &bull; &bull;</span>
+        </span>
       </button>
 
     </section>
@@ -152,7 +306,42 @@
 
   <script>
     (function () {
+      const OUTFIT_FILES = [
+        "outfit1.jpg",
+        "outfit2.jpg",
+        "outfit3.jpg",
+        "outfit4.jpg",
+        "outfit5.jpg",
+        "outfit6.jpg",
+        "10 best fashion moments of the week_ Celebrity Halloween costumes.jpeg",
+        "1028509633652337534.jpeg",
+        "1056446025112610105.jpeg",
+        "305752262211812524.jpeg",
+        "315392780148705162.jpeg",
+        "601512094004523768.jpeg",
+        "60s 70s Cher Costume.jpeg",
+        "671177150756081055.jpeg",
+        "70's Disco Party Looks & Costumes.jpeg",
+        "708965166384858587.jpeg",
+        "756182593715981536.jpeg",
+        "800163058799213289.jpeg",
+        "930837816752790942.jpeg",
+        "Anthony Vaccarello & Balmain.jpeg",
+        "Cher.jpeg",
+        "Disco Queens.jpeg",
+        "Instagram.jpeg",
+        "Men’s 70s attire.jpeg",
+        "Sparkle.jpeg",
+        "Thick girlfriend outfits  Trendy shein outfits  Baddie summer outfitsMisunderstood dress to impre.jpeg",
+        "You just stepped into Studio 54 in the….jpeg",
+        "download (1).jpeg",
+        "download.jpeg",
+        "kiera knightly.jpeg",
+        "vsco_ coutureculttt.jpeg"
+      ];
+
       const items = Array.from(document.querySelectorAll(".album-item"));
+      const moreCountEl = document.getElementById("album-more-count");
       const lightbox = document.getElementById("lightbox");
       const contentEl = document.getElementById("lightbox-content");
       const counterEl = document.getElementById("lightbox-counter");
@@ -164,30 +353,35 @@
       let touchStartX = 0;
       let touchStartY = 0;
 
+      if (moreCountEl) {
+        const remaining = Math.max(0, OUTFIT_FILES.length - items.length);
+        moreCountEl.textContent = "+" + remaining;
+      }
+
+      function outfitUrl(index) {
+        const wrapped = (index + OUTFIT_FILES.length) % OUTFIT_FILES.length;
+        return "outfits/" + encodeURIComponent(OUTFIT_FILES[wrapped]);
+      }
+
+      function preloadAdjacent(index) {
+        [index - 1, index + 1].forEach(function (neighborIdx) {
+          const img = new Image();
+          img.src = outfitUrl(neighborIdx);
+        });
+      }
+
       function renderSlide(index) {
-        currentIndex = (index + items.length) % items.length;
-        const item = items[currentIndex];
-        const img = item.querySelector("img");
+        currentIndex = (index + OUTFIT_FILES.length) % OUTFIT_FILES.length;
         contentEl.innerHTML = "";
 
-        if (img) {
-          const fullImg = document.createElement("img");
-          fullImg.src = img.src;
-          fullImg.alt = img.alt || "";
-          fullImg.className = "lightbox-img";
-          contentEl.appendChild(fullImg);
-        } else {
-          const placeholder = item.querySelector(".album-placeholder");
-          const label = placeholder ? placeholder.dataset.label : "Outfit";
-          const box = document.createElement("div");
-          box.className = "lightbox-placeholder";
-          box.innerHTML =
-            "<strong>[ " + label.toUpperCase() + " ]</strong>" +
-            "<span>Drop an &lt;img class=\"album-photo\"&gt; inside this album slot to display your photo here.</span>";
-          contentEl.appendChild(box);
-        }
+        const fullImg = document.createElement("img");
+        fullImg.src = outfitUrl(currentIndex);
+        fullImg.alt = "Outfit inspiration " + (currentIndex + 1);
+        fullImg.className = "lightbox-img";
+        contentEl.appendChild(fullImg);
 
-        counterEl.textContent = (currentIndex + 1) + " / " + items.length;
+        counterEl.textContent = (currentIndex + 1) + " / " + OUTFIT_FILES.length;
+        preloadAdjacent(currentIndex);
       }
 
       function openLightbox(index) {
@@ -255,6 +449,96 @@
           }
         }
       }, { passive: true });
+    })();
+
+    (function () {
+      // Paste your Google Apps Script Web App URL here when ready:
+      const RSVP_ENDPOINT = "";
+
+      const triggerBtn = document.getElementById("rsvp-trigger");
+      const notebookWrap = document.getElementById("rsvp-notebook");
+      const rsvpForm = document.getElementById("rsvp-form");
+      const guestNameInput = document.getElementById("guest-name");
+      const statusEl = document.getElementById("rsvp-status");
+
+      const pageTwo = document.getElementById("nb-page-two");
+      const coverFace = document.getElementById("nb-cover-face");
+      const plusOneBtn = document.getElementById("plus-one-btn");
+      const plusForm = document.getElementById("nb-plus-form");
+      const plusOneInput = document.getElementById("plus-one-name");
+      const removePlusOneBtn = document.getElementById("remove-plus-one-btn");
+      const saveBtn = rsvpForm.querySelector(".nb-save-btn");
+
+      function setStatus(message, isError) {
+        statusEl.textContent = message;
+        statusEl.classList.toggle("is-error", Boolean(isError));
+      }
+
+      triggerBtn.addEventListener("click", function () {
+        const willOpen = notebookWrap.hidden;
+        notebookWrap.hidden = !willOpen;
+        triggerBtn.setAttribute("aria-expanded", String(willOpen));
+
+        if (willOpen) {
+          notebookWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          guestNameInput.focus({ preventScroll: true });
+        }
+      });
+
+      plusOneBtn.addEventListener("click", function () {
+        pageTwo.classList.remove("is-cover");
+        coverFace.hidden = true;
+        plusForm.hidden = false;
+        plusOneInput.focus();
+      });
+
+      removePlusOneBtn.addEventListener("click", function () {
+        plusOneInput.value = "";
+        plusForm.hidden = true;
+        coverFace.hidden = false;
+        pageTwo.classList.add("is-cover");
+      });
+
+      rsvpForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const guestName = guestNameInput.value.trim();
+        const plusOneName = plusForm.hidden ? "" : plusOneInput.value.trim();
+
+        if (!guestName) {
+          setStatus("Introdu numele!", true);
+          guestNameInput.focus();
+          return;
+        }
+
+        const payload = {
+          timestamp: new Date().toISOString(),
+          guestName: guestName,
+          plusOneName: plusOneName
+        };
+
+        if (!RSVP_ENDPOINT) {
+          setStatus("✓ SALVAT (DEMO)!", false);
+          return;
+        }
+
+        saveBtn.disabled = true;
+        setStatus("Se trimite...", false);
+
+        try {
+          await fetch(RSVP_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          setStatus("✓ SALVAT!", false);
+          rsvpForm.reset();
+        } catch (err) {
+          setStatus("Eroare la salvare!", true);
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
     })();
   </script>
 </body>
