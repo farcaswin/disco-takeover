@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -59,14 +59,16 @@
     </section>
 
     <!-- =====================================================================
-         2. ANIMATED TITLE PLACEHOLDER (GIF / IMAGE)
+         2. TITLE GRAPHIC (DISCO FEVER)
          ===================================================================== -->
-    <!-- INSERT ANIMATED TITLE GIF OR IMAGE HERE (Recommended: 720 x 120 px) -->
     <div class="title-slot">
-      <div class="slot-guide">
-        <strong>[ ANIMATED TITLE GIF / IMAGE PLACEHOLDER ]</strong>
-        <span>Save to assets/banners/ and replace this slot with &lt;img class="title-img"&gt;</span>
-      </div>
+      <img
+        src="assets/banners/disco_title.png"
+        alt="Disco Fever"
+        width="647"
+        height="278"
+        class="title-img"
+      >
     </div>
 
     <!-- =====================================================================
@@ -84,12 +86,15 @@
          ===================================================================== -->
     <section class="party-invite" aria-label="Invitație petrecere">
 
-      <!-- INSERT RETRO CD IMAGE HERE (time of party, date, address, disco DJ set) -->
+      <!-- Spinning Retro CD with event details -->
       <div class="cd-slot">
-        <div class="slot-guide">
-          <strong>[ RETRO CD IMAGE PLACEHOLDER ]</strong>
-          <span>Time of party &bull; Date &bull; Address &bull; Disco DJ Set</span>
-        </div>
+        <img
+          src="assets/gifs/cd_final.png"
+          alt="Disco Christmas Party - 12.12.26, start time 21:00, Timisului 34"
+          width="652"
+          height="652"
+          class="cd-img cd-spin pixel-art"
+        >
       </div>
 
       <p class="invite-text">
@@ -153,7 +158,12 @@
         Pentru că dorim să decorăm locul faptei, și să avem tot ce ne trebuie pentru a ne simți bine împreună, această petrecere necesită o colectă umilă. În primă fază, vom avea nevoie de confirmări de prezență pentru a calcula valoarea colectei în oarecare măsură, deci vă rugăm să completați condica cu prezența dumneavoastră. De asemenea, dacă dorești să te acompanieze și altcineva, adaugă-l la +1. Rugăm confirmarea până la data de xx.xx pentru a putea să ne organizăm logistica.
       </p>
 
-      <div class="rsvp-wrap">
+      <div class="rsvp-actions-row">
+        <div id="party-price" class="party-price" aria-live="polite" title="Total cheltuieli / nr. persoane" hidden>
+          <span class="price-label">Contribuția</span>
+          <span id="price-value" class="price-value">&mdash; lei</span>
+        </div>
+
         <button
           type="button"
           id="rsvp-trigger"
@@ -163,7 +173,28 @@
         >
           CONFIRMĂ INVITAȚIA
         </button>
+
+        <button
+          type="button"
+          id="expenses-trigger"
+          class="expenses-btn"
+          aria-expanded="false"
+          aria-controls="expenses-panel"
+        >
+          cheltuieli &#9662;
+        </button>
       </div>
+
+      <!-- Subtle collapsible expense list loaded from logistics_data/expenses_tab.txt -->
+      <div id="expenses-panel" class="expenses-panel" hidden>
+        <div id="expenses-list" class="expenses-list">Se încarcă...</div>
+        <div class="expenses-footer">
+          <span id="expenses-total" class="expenses-total"></span>
+          <button type="button" id="expenses-close" class="expenses-close">[ ascunde &#9652; ]</button>
+        </div>
+      </div>
+
+      <p id="rsvp-done-msg" class="rsvp-done-msg" role="status" aria-live="polite" hidden></p>
 
       <!-- Two-page vintage pixel-art notebook RSVP form -->
       <div id="rsvp-notebook" class="notebook-wrap" hidden>
@@ -246,15 +277,14 @@
     </section>
 
     <!-- =====================================================================
-         5. "OUTFITS INSPIRATION" POSTER-STYLE TITLE + BORDERLESS PHOTO ALBUM
+         5. OUTFITS THEME DESCRIPTION, TITLE & BORDERLESS PHOTO ALBUM
          ===================================================================== -->
-    <!-- INSERT "OUTFITS INSPIRATION" TITLE IMAGE HERE (POSTER STYLE) -->
-    <div class="outfits-title-slot">
-      <div class="slot-guide">
-        <strong>[ "OUTFITS INSPIRATION" TITLE PLACEHOLDER — POSTER STYLE ]</strong>
-        <span>Save your poster-style title image to assets/banners/ and replace this slot</span>
-      </div>
-    </div>
+    <section id="outfits-section" class="outfits-intro" aria-label="Tematică outfit-uri">
+      <p class="invite-text">
+        Pentru ca petrecerea să fie și mai mișto și imersivă, hainele trebuie să se potrivească cu stilul din acea perioadă. Dacă ești lame și nu vrei să dedici puțină creativitate să îți faci un outfit cool, do the bare minimum, don't ruin the theme.
+      </p>
+      <h2 class="outfits-heading">!! Outfit-uri pentru inspirație !!</h2>
+    </section>
 
     <!-- Borderless Standardized Rectangular Photo Album (first 4 shown; all 31 swipeable fullscreen) -->
     <section class="photo-album" aria-label="Outfits inspiration photo album">
@@ -468,18 +498,178 @@
       const plusOneInput = document.getElementById("plus-one-name");
       const removePlusOneBtn = document.getElementById("remove-plus-one-btn");
       const saveBtn = rsvpForm.querySelector(".nb-save-btn");
+      const doneMsgEl = document.getElementById("rsvp-done-msg");
+      const outfitsSection = document.getElementById("outfits-section");
+      const partyPriceEl = document.getElementById("party-price");
+      const priceValueEl = document.getElementById("price-value");
+      const expensesTriggerBtn = document.getElementById("expenses-trigger");
+      const expensesPanel = document.getElementById("expenses-panel");
+      const expensesListEl = document.getElementById("expenses-list");
+      const expensesTotalEl = document.getElementById("expenses-total");
+      const expensesCloseBtn = document.getElementById("expenses-close");
+
+      // Set to true when you want to display the "Contribuția" price element:
+      const SHOW_PARTY_PRICE = false;
+      partyPriceEl.hidden = !SHOW_PARTY_PRICE;
+
+      const LOCAL_GUESTS_KEY = "disco_guests_v1";
+      let totalExpenses = 0;
+      const uniqueGuestsMap = new Map();
+
+      function normalizeName(raw) {
+        return String(raw || "").trim().replace(/\s+/g, " ");
+      }
+
+      function addUniqueGuests(names) {
+        names.forEach(function (raw) {
+          const clean = normalizeName(raw);
+          if (!clean || clean.startsWith("#")) return;
+          const key = clean.toLowerCase();
+          if (!uniqueGuestsMap.has(key)) {
+            uniqueGuestsMap.set(key, clean);
+          }
+        });
+      }
+
+      function saveLocalGuestsFallback() {
+        try {
+          localStorage.setItem(LOCAL_GUESTS_KEY, JSON.stringify(Array.from(uniqueGuestsMap.values())));
+        } catch (err) {
+          // Ignore storage quota/private mode errors
+        }
+      }
+
+      function updatePriceDisplay() {
+        const count = uniqueGuestsMap.size;
+        if (count === 0) {
+          priceValueEl.textContent = totalExpenses > 0 ? totalExpenses + " lei" : "— lei";
+          return;
+        }
+        const perPerson = Math.ceil(totalExpenses / count);
+        priceValueEl.textContent = "~" + perPerson + " lei";
+      }
+
+      function parseExpensesText(rawText) {
+        const lines = rawText.split(/\r?\n/).filter(function (line) {
+          return line.trim().length > 0;
+        });
+        expensesListEl.innerHTML = "";
+        let sum = 0;
+
+        lines.forEach(function (line, idx) {
+          const isIndented = /^\s+/.test(line);
+          const trimmed = line.trim();
+          const el = document.createElement("div");
+
+          if (idx === 0 && !trimmed.startsWith("-")) {
+            el.className = "expense-title";
+          } else if (isIndented) {
+            el.className = "expense-subitem";
+          } else {
+            el.className = "expense-item";
+          }
+
+          el.textContent = trimmed;
+          expensesListEl.appendChild(el);
+
+          const priceMatch = trimmed.match(/:\s*(\d+(?:[.,]\d+)?)\??\s*$/);
+          if (priceMatch) {
+            sum += parseFloat(priceMatch[1].replace(",", "."));
+          }
+        });
+
+        totalExpenses = sum;
+        expensesTotalEl.textContent = "Total: " + sum + " lei";
+        updatePriceDisplay();
+      }
+
+      async function loadLogisticsData() {
+        try {
+          const expRes = await fetch("logistics_data/expenses_tab.txt", { cache: "no-store" });
+          if (expRes.ok) {
+            parseExpensesText(await expRes.text());
+          }
+        } catch (err) {
+          expensesListEl.textContent = "Lista nu a putut fi încărcată.";
+        }
+
+        let loadedFromServer = false;
+        try {
+          const guestRes = await fetch("logistics_data/guests.txt", { cache: "no-store" });
+          if (guestRes.ok) {
+            const rawGuests = await guestRes.text();
+            addUniqueGuests(rawGuests.split(/\r?\n/));
+            loadedFromServer = true;
+          }
+        } catch (err) {
+          // Fallback handled below
+        }
+
+        if (!loadedFromServer || uniqueGuestsMap.size === 0) {
+          try {
+            const cached = JSON.parse(localStorage.getItem(LOCAL_GUESTS_KEY) || "[]");
+            if (Array.isArray(cached)) {
+              addUniqueGuests(cached);
+            }
+          } catch (err) {
+            // Ignore malformed localStorage
+          }
+        }
+
+        updatePriceDisplay();
+      }
+
+      function setExpensesOpen(isOpen) {
+        expensesPanel.hidden = !isOpen;
+        expensesTriggerBtn.setAttribute("aria-expanded", String(isOpen));
+        expensesTriggerBtn.textContent = isOpen ? "cheltuieli ▴" : "cheltuieli ▾";
+      }
+
+      expensesTriggerBtn.addEventListener("click", function () {
+        const willOpen = expensesPanel.hidden;
+        if (willOpen && !notebookWrap.hidden) {
+          notebookWrap.hidden = true;
+          triggerBtn.setAttribute("aria-expanded", "false");
+        }
+        setExpensesOpen(willOpen);
+      });
+
+      expensesCloseBtn.addEventListener("click", function () {
+        setExpensesOpen(false);
+      });
 
       function setStatus(message, isError) {
         statusEl.textContent = message;
         statusEl.classList.toggle("is-error", Boolean(isError));
       }
 
+      function finishAndHideForm(message) {
+        rsvpForm.reset();
+        setStatus("", false);
+        plusForm.hidden = true;
+        coverFace.hidden = false;
+        pageTwo.classList.add("is-cover");
+        notebookWrap.hidden = true;
+        triggerBtn.setAttribute("aria-expanded", "false");
+
+        doneMsgEl.textContent = message;
+        doneMsgEl.hidden = false;
+
+        if (outfitsSection) {
+          outfitsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
       triggerBtn.addEventListener("click", function () {
         const willOpen = notebookWrap.hidden;
+        if (willOpen && !expensesPanel.hidden) {
+          setExpensesOpen(false);
+        }
         notebookWrap.hidden = !willOpen;
         triggerBtn.setAttribute("aria-expanded", String(willOpen));
 
         if (willOpen) {
+          doneMsgEl.hidden = true;
           notebookWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
           guestNameInput.focus({ preventScroll: true });
         }
@@ -501,8 +691,8 @@
 
       rsvpForm.addEventListener("submit", async function (event) {
         event.preventDefault();
-        const guestName = guestNameInput.value.trim();
-        const plusOneName = plusForm.hidden ? "" : plusOneInput.value.trim();
+        const guestName = normalizeName(guestNameInput.value);
+        const plusOneName = plusForm.hidden ? "" : normalizeName(plusOneInput.value);
 
         if (!guestName) {
           setStatus("Introdu numele!", true);
@@ -516,13 +706,35 @@
           plusOneName: plusOneName
         };
 
-        if (!RSVP_ENDPOINT) {
-          setStatus("✓ SALVAT (DEMO)!", false);
-          return;
-        }
-
         saveBtn.disabled = true;
         setStatus("Se trimite...", false);
+
+        try {
+          const apiRes = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (apiRes.ok) {
+            const data = await apiRes.json();
+            if (Array.isArray(data.guests)) {
+              uniqueGuestsMap.clear();
+              addUniqueGuests(data.guests);
+            }
+          }
+        } catch (err) {
+          // Static-only host fallback (e.g. GitHub Pages)
+        }
+
+        addUniqueGuests([guestName, plusOneName]);
+        saveLocalGuestsFallback();
+        updatePriceDisplay();
+
+        if (!RSVP_ENDPOINT) {
+          saveBtn.disabled = false;
+          finishAndHideForm("✓ Prezența a fost salvată!");
+          return;
+        }
 
         try {
           await fetch(RSVP_ENDPOINT, {
@@ -531,14 +743,15 @@
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
-          setStatus("✓ SALVAT!", false);
-          rsvpForm.reset();
+          finishAndHideForm("✓ Prezența a fost salvată!");
         } catch (err) {
           setStatus("Eroare la salvare!", true);
         } finally {
           saveBtn.disabled = false;
         }
       });
+
+      loadLogisticsData();
     })();
   </script>
 </body>

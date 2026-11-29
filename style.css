@@ -147,7 +147,7 @@ img {
 .title-img {
   display: block;
   width: 100%;
-  max-width: 720px;
+  max-width: 520px;
   height: auto;
   margin: 0 auto;
 }
@@ -215,13 +215,70 @@ img {
 }
 
 .cd-slot {
-  max-width: 340px;
-  margin: 0 auto 30px;
+  width: 100%;
+  max-width: 440px;
+  margin: 12px auto 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
-.cd-slot .slot-guide {
-  min-height: 180px;
-  border-color: rgba(245, 224, 39, 0.5);
+.cd-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.cd-spin {
+  animation: cd-spin 22s linear infinite;
+  transform-origin: center center;
+}
+
+.cd-spin:hover {
+  animation-play-state: paused;
+}
+
+@keyframes cd-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rsvp-done-msg {
+  margin: 14px auto 0;
+  text-align: center;
+  font-family: var(--font-retro);
+  font-size: 0.92rem;
+  font-weight: bold;
+  color: var(--accent-lime);
+  background: transparent;
+}
+
+.rsvp-done-msg[hidden] {
+  display: none;
+}
+
+.outfits-intro {
+  max-width: 720px;
+  margin: 36px auto 24px;
+  background: transparent;
+  text-align: center;
+}
+
+.outfits-heading {
+  margin: 22px auto 0;
+  font-family: var(--font-retro);
+  font-size: 1.28rem;
+  font-weight: bold;
+  color: var(--accent-yellow);
+  text-align: center;
+  background: transparent;
 }
 
 .invite-text {
@@ -292,10 +349,38 @@ img {
   color: var(--accent-yellow);
 }
 
-.rsvp-wrap {
+.rsvp-actions-row {
   margin: 34px auto 0;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
   background: transparent;
+}
+
+.party-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  font-family: var(--font-retro);
+  background: transparent;
+}
+
+.party-price[hidden] {
+  display: none;
+}
+
+.price-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.price-value {
+  font-size: 0.96rem;
+  font-weight: bold;
+  color: var(--accent-lime);
 }
 
 .rsvp-btn {
@@ -319,6 +404,94 @@ img {
   color: var(--accent-lime);
   border-color: var(--accent-lime);
   transform: scale(1.04);
+}
+
+.expenses-btn {
+  padding: 8px 10px;
+  background: transparent;
+  border: 1px dashed rgba(245, 224, 39, 0.5);
+  color: var(--text-muted);
+  font-family: var(--font-retro);
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.expenses-btn:hover,
+.expenses-btn:focus-visible {
+  color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+}
+
+.expenses-panel {
+  max-width: 580px;
+  margin: 16px auto 0;
+  padding: 12px 10px;
+  background: transparent;
+  border-top: 1px dashed rgba(245, 224, 39, 0.45);
+  border-bottom: 1px dashed rgba(245, 224, 39, 0.45);
+  text-align: left;
+  font-family: var(--font-retro);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--accent-yellow);
+}
+
+.expenses-panel[hidden] {
+  display: none;
+}
+
+.expenses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expense-title {
+  font-weight: bold;
+  color: var(--accent-lime);
+  margin-bottom: 2px;
+}
+
+.expense-item {
+  color: var(--accent-yellow);
+}
+
+.expense-subitem {
+  padding-left: 18px;
+  color: var(--text-muted);
+}
+
+.expenses-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dotted rgba(245, 224, 39, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.expenses-total {
+  font-weight: bold;
+  color: var(--accent-lime);
+}
+
+.expenses-close {
+  padding: 2px 4px;
+  background: transparent;
+  border: none;
+  color: var(--accent-lime);
+  font-family: var(--font-retro);
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.expenses-close:hover,
+.expenses-close:focus-visible {
+  color: var(--accent-yellow);
 }
 
 /* ==========================================================================
@@ -870,7 +1043,21 @@ img {
   }
 
   .title-slot {
-    margin: 28px auto 12px;
+    margin: 24px auto 12px;
+  }
+
+  .title-img {
+    max-width: 82%;
+  }
+
+  .cd-slot {
+    max-width: 100%;
+    width: 100%;
+    margin: 10px auto 26px;
+  }
+
+  .outfits-heading {
+    font-size: 0.98rem;
   }
 
   .invite-text {
@@ -898,9 +1085,30 @@ img {
     font-size: 0.85rem;
   }
 
+  .rsvp-actions-row {
+    gap: 8px;
+  }
+
+  .price-value {
+    font-size: 0.84rem;
+  }
+
+  .price-label {
+    font-size: 0.68rem;
+  }
+
   .rsvp-btn {
-    font-size: 0.9rem;
-    padding: 11px 20px;
+    font-size: 0.82rem;
+    padding: 10px 12px;
+  }
+
+  .expenses-btn {
+    font-size: 0.74rem;
+    padding: 7px 8px;
+  }
+
+  .expenses-panel {
+    font-size: 0.78rem;
   }
 
   .album-more-count {
@@ -956,5 +1164,9 @@ img {
     padding-right: 10px;
     white-space: normal;
     text-align: center;
+  }
+
+  .cd-spin {
+    animation: none;
   }
 }
