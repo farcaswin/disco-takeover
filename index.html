@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -77,7 +77,7 @@
     <!-- INSERT MARQUEE ANNOUNCEMENT TEXT HERE -->
     <div class="marquee-bar" aria-label="Party announcement">
       <span class="marquee-track"> 
-        *** [ CHRISTMAS DISCO WELCOME BACK PARTY — 18.12 / 21:00 / TIMISULUI 34 ] ***
+        *** [ CHRISTMAS DISCO WELCOME BACK PARTY — 18.12 / 21:00 / TIMISULUI 34 / DISCO DRESS CODE ] ***
       </span>
     </div>
 
@@ -90,7 +90,7 @@
       <div class="cd-slot">
         <img
           src="assets/gifs/cd_final.png"
-          alt="Disco Christmas Party - 12.12.26, start time 21:00, Timisului 34"
+          alt="Disco Christmas Party - 18.12.26, start time 21:00, Timisului 34"
           width="652"
           height="652"
           class="cd-img cd-spin pixel-art"
@@ -98,7 +98,7 @@
       </div>
 
       <p class="invite-text">
-        Suntem încântați să vă oferim o umilă invitație pentru eveniment special în care vom da startul perioadei feerice a Crăciunului. Cu această ocazie, vă așteptăm cu drag să ne simțim bine și să dansăm în reședința Timișului 34. Tematica petrecerii va fi inspirată de perioada care a avut debuturile în anii '70 și a continuat către consacrarea erei disco. Cine ne cântă?
+        Suntem încântați să vă oferim o umilă invitație pentru un eveniment special în care vom da startul perioadei feerice a Crăciunului. Cu această ocazie, vă așteptăm cu drag să ne simțim bine și să dansăm în reședința Timișului 34. Tematica petrecerii va fi inspirată de perioada care a avut debuturile în anii '70 și a continuat către consacrarea erei disco. Cine ne cântă?
       </p>
 
       <!-- DJ Lineup -->
@@ -155,7 +155,7 @@
       </div>
 
       <p class="invite-text">
-        Pentru că dorim să decorăm locul faptei, și să avem tot ce ne trebuie pentru a ne simți bine împreună, această petrecere necesită o colectă umilă. În primă fază, vom avea nevoie de confirmări de prezență pentru a calcula valoarea colectei în oarecare măsură, deci vă rugăm să completați condica cu prezența dumneavoastră. De asemenea, dacă dorești să te acompanieze și altcineva, adaugă-l la +1. Rugăm confirmarea până la data de xx.xx pentru a putea să ne organizăm logistica.
+        Pentru că dorim să decorăm locul faptei, și să avem tot ce ne trebuie pentru a ne simți bine împreună, această petrecere necesită o colectă umilă. De asemenea, nu vom furniza băuturi alcoolice (poate doar țuică pentru aventurieri), deci Bring Your Own Booze. În primă fază, vom avea nevoie de confirmări de prezență pentru a calcula valoarea colectei în oarecare măsură, deci vă rugăm să completați condica cu prezența dumneavoastră. De asemenea, dacă dorești să te acompanieze și altcineva, adaugă-l la +1. Rugăm confirmarea până la data de 13.12 pentru a putea să ne organizăm logistica.
       </p>
 
       <div class="rsvp-actions-row">
@@ -216,8 +216,26 @@
               >
             </div>
 
-            <!-- FUTURE FIELD / DIALS / DROPBOX SLOT (GUEST 1) -->
-            <div class="nb-field nb-field--reserved" aria-hidden="true"></div>
+            <div class="nb-field">
+              <label for="guest-phone" class="nb-label nb-label--small">
+                Nr tel (pentru a vă trimite link cu plata contribuției)
+              </label>
+              <input
+                type="tel"
+                id="guest-phone"
+                name="guestPhone"
+                class="nb-input"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="07xxxxxxxx"
+                required
+              >
+            </div>
+
+            <label class="nb-checkbox-row" for="gdpr-check">
+              <input type="checkbox" id="gdpr-check" class="nb-checkbox">
+              <span>Accept faptul că GDPR nu se respectă</span>
+            </label>
 
             <div class="nb-page-footer">
               <span id="rsvp-status" class="nb-status" role="status" aria-live="polite"></span>
@@ -240,7 +258,7 @@
             <div id="nb-cover-face" class="nb-cover-face">
               <span class="nb-cover-tag">CARNET PARTID</span>
               <button type="button" id="plus-one-btn" class="nb-plus-one-btn">+1</button>
-              <span class="nb-cover-hint">Adauga tovaras</span>
+              <span class="nb-cover-hint">Adaugă tovarăș</span>
             </div>
 
             <div id="nb-plus-form" class="nb-plus-form" hidden>
@@ -266,8 +284,20 @@
                 >
               </div>
 
-              <!-- FUTURE FIELD / DIALS / DROPBOX SLOT (+1) -->
-              <div class="nb-field nb-field--reserved" aria-hidden="true"></div>
+              <div class="nb-field">
+                <label for="plus-one-phone" class="nb-label nb-label--small">
+                  Nr tel
+                </label>
+                <input
+                  type="tel"
+                  id="plus-one-phone"
+                  name="plusOnePhone"
+                  class="nb-input"
+                  inputmode="tel"
+                  autocomplete="off"
+                  placeholder="07xxxxxxxx"
+                >
+              </div>
             </div>
           </div>
 
@@ -489,6 +519,7 @@
       const notebookWrap = document.getElementById("rsvp-notebook");
       const rsvpForm = document.getElementById("rsvp-form");
       const guestNameInput = document.getElementById("guest-name");
+      const guestPhoneInput = document.getElementById("guest-phone");
       const statusEl = document.getElementById("rsvp-status");
 
       const pageTwo = document.getElementById("nb-page-two");
@@ -496,6 +527,7 @@
       const plusOneBtn = document.getElementById("plus-one-btn");
       const plusForm = document.getElementById("nb-plus-form");
       const plusOneInput = document.getElementById("plus-one-name");
+      const plusOnePhoneInput = document.getElementById("plus-one-phone");
       const removePlusOneBtn = document.getElementById("remove-plus-one-btn");
       const saveBtn = rsvpForm.querySelector(".nb-save-btn");
       const doneMsgEl = document.getElementById("rsvp-done-msg");
@@ -520,13 +552,28 @@
         return String(raw || "").trim().replace(/\s+/g, " ");
       }
 
-      function addUniqueGuests(names) {
-        names.forEach(function (raw) {
+      function normalizePhone(raw) {
+        return String(raw || "").trim().replace(/\s+/g, "");
+      }
+
+      function isValidName(name) {
+        return /^[\p{L}-]+(?:\s+[\p{L}-]+)?$/u.test(name);
+      }
+
+      function isValidPhone(phone) {
+        return /^(?:07\d{8}|\+407\d{8}|7\d{8})$/.test(phone);
+      }
+
+      function addUniqueGuests(lines) {
+        lines.forEach(function (raw) {
           const clean = normalizeName(raw);
           if (!clean || clean.startsWith("#")) return;
-          const key = clean.toLowerCase();
+          const parts = clean.split("|").map(function (p) { return p.trim(); });
+          const guestName = parts.length >= 2 ? normalizeName(parts[1]) : clean;
+          if (!guestName) return;
+          const key = guestName.toLowerCase();
           if (!uniqueGuestsMap.has(key)) {
-            uniqueGuestsMap.set(key, clean);
+            uniqueGuestsMap.set(key, guestName);
           }
         });
       }
@@ -684,6 +731,7 @@
 
       removePlusOneBtn.addEventListener("click", function () {
         plusOneInput.value = "";
+        plusOnePhoneInput.value = "";
         plusForm.hidden = true;
         coverFace.hidden = false;
         pageTwo.classList.add("is-cover");
@@ -692,18 +740,43 @@
       rsvpForm.addEventListener("submit", async function (event) {
         event.preventDefault();
         const guestName = normalizeName(guestNameInput.value);
-        const plusOneName = plusForm.hidden ? "" : normalizeName(plusOneInput.value);
+        const guestPhone = normalizePhone(guestPhoneInput.value);
+        const hasPlusOne = !plusForm.hidden;
+        const plusOneName = hasPlusOne ? normalizeName(plusOneInput.value) : "";
+        const plusOnePhone = hasPlusOne ? normalizePhone(plusOnePhoneInput.value) : "";
 
-        if (!guestName) {
-          setStatus("Introdu numele!", true);
+        if (!isValidName(guestName)) {
+          setStatus("ex. nume valid: CALIN GEORGESCU:", true);
           guestNameInput.focus();
           return;
+        }
+
+        if (!isValidPhone(guestPhone)) {
+          setStatus("Nr. tel invalid (07xxxxxxxx / +407xxxxxxxx / 7xxxxxxxx)", true);
+          guestPhoneInput.focus();
+          return;
+        }
+
+        if (hasPlusOne) {
+          if (!isValidName(plusOneName)) {
+            setStatus("ex. nume valid: CALIN GEORGESCU:", true);
+            plusOneInput.focus();
+            return;
+          }
+
+          if (!isValidPhone(plusOnePhone)) {
+            setStatus("Nr. tel +1 invalid (07xxxxxxxx / +407xxxxxxxx / 7xxxxxxxx)", true);
+            plusOnePhoneInput.focus();
+            return;
+          }
         }
 
         const payload = {
           timestamp: new Date().toISOString(),
           guestName: guestName,
-          plusOneName: plusOneName
+          guestPhone: guestPhone,
+          plusOneName: plusOneName,
+          plusOnePhone: plusOnePhone
         };
 
         saveBtn.disabled = true;
@@ -721,6 +794,11 @@
               uniqueGuestsMap.clear();
               addUniqueGuests(data.guests);
             }
+          } else if (apiRes.status === 400) {
+            const errData = await apiRes.json().catch(function () { return {}; });
+            setStatus(errData.error || "Date invalide!", true);
+            saveBtn.disabled = false;
+            return;
           }
         } catch (err) {
           // Static-only host fallback (e.g. GitHub Pages)

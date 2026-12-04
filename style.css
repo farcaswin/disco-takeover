@@ -570,6 +570,36 @@ img {
   color: #2c1d16;
 }
 
+.nb-label--small {
+  font-family: var(--font-retro);
+  font-size: 0.78rem;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #2c1d16;
+}
+
+.nb-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-family: var(--font-retro);
+  font-size: 0.76rem;
+  font-weight: bold;
+  line-height: 1.35;
+  color: #3a2419;
+  cursor: pointer;
+}
+
+.nb-checkbox {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  accent-color: #3a2419;
+  cursor: pointer;
+}
+
 .nb-input {
   width: 100%;
   padding: 7px 8px;
@@ -593,6 +623,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding-top: 10px;
 }
