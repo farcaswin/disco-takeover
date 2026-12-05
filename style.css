@@ -689,118 +689,66 @@ img {
   z-index: 2;
 }
 
-/* Page 2: Vintage Hardcover State */
+/* Page 2: Vintage Pixel-Art "CARNET DE MEMBRU" Hardcover */
 .nb-page--right.is-cover {
-  background-color: #4a1c28;
+  background-color: #8b1a1a;
   background-image: repeating-linear-gradient(
     45deg,
-    rgba(0, 0, 0, 0.08) 0px,
-    rgba(0, 0, 0, 0.08) 4px,
-    transparent 4px,
-    transparent 8px
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 3px,
+    transparent 3px,
+    transparent 6px
   );
-  border: 3px solid #1f0c11;
+  border: 3px solid #2b0707;
   box-shadow:
-    inset 0 0 0 4px #6b2b3b,
+    inset 0 0 0 4px #a62424,
     inset 0 0 0 6px #d4af37;
-  padding: 18px;
+  padding: 18px 14px;
   justify-content: center;
   align-items: center;
 }
 
 .nb-cover-face {
+  width: 100%;
+  height: 100%;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 14px;
   text-align: center;
 }
 
-.nb-cover-face[hidden] {
-  display: none;
+.nb-cover-motto {
+  font-family: "Press Start 2P", var(--font-retro);
+  font-size: 0.56rem;
+  line-height: 1.55;
+  color: #f0d365;
+  text-shadow: 1px 1px 0 #3d0909;
 }
 
-.nb-cover-tag {
+.nb-cover-logo {
+  display: block;
+  width: 88px;
+  height: auto;
+  filter: drop-shadow(1px 1px 0 #3d0909);
+}
+
+.nb-cover-title {
+  font-family: "Press Start 2P", var(--font-retro);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #f0d365;
+  text-shadow: 1px 1px 0 #3d0909;
+}
+
+.nb-cover-year {
+  align-self: flex-end;
   font-family: "Press Start 2P", var(--font-retro);
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: #d4af37;
-}
-
-.nb-plus-one-btn {
-  font-family: "Press Start 2P", var(--font-retro);
-  font-size: 1.3rem;
-  padding: 14px 22px;
-  background-color: #f5e027;
-  color: #241914;
-  border: 3px solid #1b120d;
-  box-shadow:
-    inset -3px -3px 0 #b89f12,
-    inset 3px 3px 0 #fff48f,
-    3px 3px 0 #1b120d;
-  cursor: pointer;
-}
-
-.nb-plus-one-btn:hover,
-.nb-plus-one-btn:focus-visible {
-  background-color: #fff05a;
-  transform: scale(1.04);
-}
-
-.nb-plus-one-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: inset 3px 3px 0 #b89f12;
-}
-
-.nb-cover-hint {
-  font-family: var(--font-retro);
-  font-size: 0.85rem;
-  font-weight: bold;
-  color: #f4e7c5;
-}
-
-/* Page 2: Transformed Form State */
-.nb-plus-form {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.nb-plus-form[hidden] {
-  display: none;
-}
-
-.nb-plus-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.nb-plus-header .nb-page-title {
-  margin-bottom: 0;
-}
-
-.nb-remove-btn {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  background-color: #d9cbb0;
-  color: #5c261c;
-  border: 2px solid #3a2419;
-  font-family: var(--font-retro);
-  font-size: 1rem;
-  font-weight: bold;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.nb-remove-btn:hover,
-.nb-remove-btn:focus-visible {
-  background-color: #b8251e;
-  color: #fffdf5;
+  color: #f0d365;
+  text-shadow: 1px 1px 0 #3d0909;
 }
 
 /* ==========================================================================

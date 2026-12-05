@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -155,7 +155,7 @@
       </div>
 
       <p class="invite-text">
-        Pentru că dorim să decorăm locul faptei, și să avem tot ce ne trebuie pentru a ne simți bine împreună, această petrecere necesită o colectă umilă. De asemenea, nu vom furniza băuturi alcoolice (poate doar țuică pentru aventurieri), deci Bring Your Own Booze. În primă fază, vom avea nevoie de confirmări de prezență pentru a calcula valoarea colectei în oarecare măsură, deci vă rugăm să completați condica cu prezența dumneavoastră. De asemenea, dacă dorești să te acompanieze și altcineva, adaugă-l la +1. Rugăm confirmarea până la data de 13.12 pentru a putea să ne organizăm logistica.
+        Pentru că dorim să decorăm locul faptei, și să avem tot ce ne trebuie pentru a ne simți bine împreună, această petrecere necesită o colectă umilă. De asemenea, nu vom furniza băuturi alcoolice (poate doar țuică pentru aventurieri), deci Bring Your Own Booze. În primă fază, vom avea nevoie de confirmări de prezență pentru a calcula valoarea colectei în oarecare măsură, deci vă rugăm să completați condica cu prezența dumneavoastră. Rugăm confirmarea până la data de 13.12 pentru a putea să ne organizăm logistica.
       </p>
 
       <div class="rsvp-actions-row">
@@ -253,51 +253,19 @@
             <span class="nb-ring"></span>
           </div>
 
-          <!-- Page 2 (Right): Vintage Cover with +1 button -> transforms into Page 2 form -->
-          <div id="nb-page-two" class="nb-page nb-page--right is-cover">
-            <div id="nb-cover-face" class="nb-cover-face">
-              <span class="nb-cover-tag">CARNET PARTID</span>
-              <button type="button" id="plus-one-btn" class="nb-plus-one-btn">+1</button>
-              <span class="nb-cover-hint">Adaugă tovarăș</span>
-            </div>
-
-            <div id="nb-plus-form" class="nb-plus-form" hidden>
-              <div class="nb-plus-header">
-                <span class="nb-page-title"></span>
-                <button
-                  type="button"
-                  id="remove-plus-one-btn"
-                  class="nb-remove-btn"
-                  aria-label="Anulează +1"
-                  title="Anulează +1"
-                >&times;</button>
-              </div>
-
-              <div class="nb-field">
-                <label for="plus-one-name" class="nb-label">Nume</label>
-                <input
-                  type="text"
-                  id="plus-one-name"
-                  name="plusOneName"
-                  class="nb-input"
-                  autocomplete="off"
-                >
-              </div>
-
-              <div class="nb-field">
-                <label for="plus-one-phone" class="nb-label nb-label--small">
-                  Nr tel
-                </label>
-                <input
-                  type="tel"
-                  id="plus-one-phone"
-                  name="plusOnePhone"
-                  class="nb-input"
-                  inputmode="tel"
-                  autocomplete="off"
-                  placeholder="07xxxxxxxx"
-                >
-              </div>
+          <!-- Page 2 (Right): Static Vintage Pixel-Art Cover -->
+          <div id="nb-page-two" class="nb-page nb-page--right is-cover" aria-label="Carnet de membru 1980">
+            <div class="nb-cover-face">
+              <span class="nb-cover-motto">PROLETARI DIN TOATE ȚĂRILE, UNIȚI-VĂ!</span>
+              <img
+                src="assets/gifs/notebook_logo.png"
+                alt="Emblemă carnet"
+                width="82"
+                height="96"
+                class="nb-cover-logo pixel-art"
+              >
+              <span class="nb-cover-title">CARNET DE MEMBRU</span>
+              <span class="nb-cover-year">1980</span>
             </div>
           </div>
 
@@ -311,7 +279,7 @@
          ===================================================================== -->
     <section id="outfits-section" class="outfits-intro" aria-label="Tematică outfit-uri">
       <p class="invite-text">
-        Pentru ca petrecerea să fie și mai mișto și imersivă, hainele trebuie să se potrivească cu stilul din acea perioadă. Dacă ești lame și nu vrei să dedici puțină creativitate să îți faci un outfit cool, do the bare minimum, don't ruin the theme.
+        Pentru ca petrecerea să fie și mai mișto și imersivă, hainele trebuie să se potrivească cu stilul din acea perioadă. Dacă ești lame și nu vrei să dedici puțină creativitate să îți faci un outfit cool, do the bare minimum, don't ruin the theme. Dacă nu respectați tematica, la intrare vom avea niște gardieni foarte mari și periculoși... este doar un avertisment.
       </p>
       <h2 class="outfits-heading">!! Outfit-uri pentru inspirație !!</h2>
     </section>
@@ -521,14 +489,6 @@
       const guestNameInput = document.getElementById("guest-name");
       const guestPhoneInput = document.getElementById("guest-phone");
       const statusEl = document.getElementById("rsvp-status");
-
-      const pageTwo = document.getElementById("nb-page-two");
-      const coverFace = document.getElementById("nb-cover-face");
-      const plusOneBtn = document.getElementById("plus-one-btn");
-      const plusForm = document.getElementById("nb-plus-form");
-      const plusOneInput = document.getElementById("plus-one-name");
-      const plusOnePhoneInput = document.getElementById("plus-one-phone");
-      const removePlusOneBtn = document.getElementById("remove-plus-one-btn");
       const saveBtn = rsvpForm.querySelector(".nb-save-btn");
       const doneMsgEl = document.getElementById("rsvp-done-msg");
       const outfitsSection = document.getElementById("outfits-section");
@@ -693,9 +653,6 @@
       function finishAndHideForm(message) {
         rsvpForm.reset();
         setStatus("", false);
-        plusForm.hidden = true;
-        coverFace.hidden = false;
-        pageTwo.classList.add("is-cover");
         notebookWrap.hidden = true;
         triggerBtn.setAttribute("aria-expanded", "false");
 
@@ -722,28 +679,10 @@
         }
       });
 
-      plusOneBtn.addEventListener("click", function () {
-        pageTwo.classList.remove("is-cover");
-        coverFace.hidden = true;
-        plusForm.hidden = false;
-        plusOneInput.focus();
-      });
-
-      removePlusOneBtn.addEventListener("click", function () {
-        plusOneInput.value = "";
-        plusOnePhoneInput.value = "";
-        plusForm.hidden = true;
-        coverFace.hidden = false;
-        pageTwo.classList.add("is-cover");
-      });
-
       rsvpForm.addEventListener("submit", async function (event) {
         event.preventDefault();
         const guestName = normalizeName(guestNameInput.value);
         const guestPhone = normalizePhone(guestPhoneInput.value);
-        const hasPlusOne = !plusForm.hidden;
-        const plusOneName = hasPlusOne ? normalizeName(plusOneInput.value) : "";
-        const plusOnePhone = hasPlusOne ? normalizePhone(plusOnePhoneInput.value) : "";
 
         if (!isValidName(guestName)) {
           setStatus("ex. nume valid: CALIN GEORGESCU:", true);
@@ -757,26 +696,10 @@
           return;
         }
 
-        if (hasPlusOne) {
-          if (!isValidName(plusOneName)) {
-            setStatus("ex. nume valid: CALIN GEORGESCU:", true);
-            plusOneInput.focus();
-            return;
-          }
-
-          if (!isValidPhone(plusOnePhone)) {
-            setStatus("Nr. tel +1 invalid (07xxxxxxxx / +407xxxxxxxx / 7xxxxxxxx)", true);
-            plusOnePhoneInput.focus();
-            return;
-          }
-        }
-
         const payload = {
           timestamp: new Date().toISOString(),
           guestName: guestName,
-          guestPhone: guestPhone,
-          plusOneName: plusOneName,
-          plusOnePhone: plusOnePhone
+          guestPhone: guestPhone
         };
 
         saveBtn.disabled = true;
@@ -804,7 +727,7 @@
           // Static-only host fallback (e.g. GitHub Pages)
         }
 
-        addUniqueGuests([guestName, plusOneName]);
+        addUniqueGuests([guestName]);
         saveLocalGuestsFallback();
         updatePriceDisplay();
 

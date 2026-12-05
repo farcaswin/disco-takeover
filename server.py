@@ -10,11 +10,11 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 GUESTS_FILE = os.path.join(ROOT_DIR, "logistics_data", "guests.txt")
+DEFAULT_HEADER = "# Registered guests database (one unique name per line)"
 FILE_LOCK = threading.Lock()
 
 NAME_RE = re.compile(r"^[^\W\d_]+(?:-[^\W\d_]+)*(?:\s+[^\W\d_]+(?:-[^\W\d_]+)*)?$", re.UNICODE)
 PHONE_RE = re.compile(r"^(?:07\d{8}|\+407\d{8}|7\d{8})$")
-ID_RE = re.compile(r"^G-(\d+)$")
 
 
 def normalize_name(raw):
@@ -26,36 +26,48 @@ def normalize_phone(raw):
 
 
 def read_guests_state():
-    """Return (unique_names_dict, max_numeric_id) from guests.txt."""
-    seen = {}
-    max_id = 0
+    """Return (comments_list, ordered_records_list) from guests.txt.
+
+    Each record is a (name, phone) tuple deduplicated case-insensitively by name.
+    """
+    comments = []
+    records = []
+    seen_keys = set()
+
     if not os.path.exists(GUESTS_FILE):
-        return seen, max_id
+        return [DEFAULT_HEADER], records
 
     with open(GUESTS_FILE, "r", encoding="utf-8") as fh:
         for raw in fh:
             line = raw.strip()
-            if not line or line.startswith("#"):
+            if not line:
                 continue
+            if line.startswith("#"):
+                comments.append(line)
+                continue
+
             parts = [p.strip() for p in line.split("|")]
             if len(parts) >= 2:
-                id_match = ID_RE.match(parts[0])
-                if id_match:
-                    max_id = max(max_id, int(id_match.group(1)))
                 name = normalize_name(parts[1])
+                phone = normalize_phone(parts[2]) if len(parts) >= 3 else ""
             else:
                 name = normalize_name(line)
+                phone = ""
 
             if not name:
                 continue
             key = name.lower()
-            if key not in seen:
-                seen[key] = name
-    return seen, max_id
+            if key not in seen_keys:
+                seen_keys.add(key)
+                records.append((name, phone))
+
+    if not comments:
+        comments = [DEFAULT_HEADER]
+    return comments, records
 
 
 def append_structured_guests(entries):
-    """Validate and append unique guests as `G-NNNN | Name | Phone` lines."""
+    """Validate, reorder existing IDs sequentially from G-0001, and append new guests."""
     validated = []
     for raw_name, raw_phone in entries:
         name = normalize_name(raw_name)
@@ -72,31 +84,27 @@ def append_structured_guests(entries):
         raise ValueError("ex. nume valid: CALIN GEORGESCU:")
 
     with FILE_LOCK:
-        seen, max_id = read_guests_state()
-        to_append = []
+        comments, records = read_guests_state()
+        seen_keys = {name.lower() for name, _ in records}
 
         for name, phone in validated:
             key = name.lower()
-            if key not in seen:
-                max_id += 1
-                guest_id = f"G-{max_id:04d}"
-                seen[key] = name
-                to_append.append(f"{guest_id} | {name} | {phone}")
+            if key not in seen_keys:
+                seen_keys.add(key)
+                records.append((name, phone))
 
-        if to_append:
-            os.makedirs(os.path.dirname(GUESTS_FILE), exist_ok=True)
-            needs_newline = False
-            if os.path.exists(GUESTS_FILE) and os.path.getsize(GUESTS_FILE) > 0:
-                with open(GUESTS_FILE, "rb") as fh:
-                    fh.seek(-1, os.SEEK_END)
-                    needs_newline = fh.read(1) != b"\n"
-            with open(GUESTS_FILE, "a", encoding="utf-8") as fh:
-                if needs_newline:
-                    fh.write("\n")
-                for row in to_append:
-                    fh.write(row + "\n")
+        os.makedirs(os.path.dirname(GUESTS_FILE), exist_ok=True)
+        with open(GUESTS_FILE, "w", encoding="utf-8") as fh:
+            for comment in comments:
+                fh.write(comment + "\n")
+            for idx, (name, phone) in enumerate(records, start=1):
+                guest_id = f"G-{idx:04d}"
+                if phone:
+                    fh.write(f"{guest_id} | {name} | {phone}\n")
+                else:
+                    fh.write(f"{guest_id} | {name}\n")
 
-        return list(seen.values())
+        return [name for name, _ in records]
 
 
 class PartyHandler(SimpleHTTPRequestHandler):
